@@ -1,0 +1,27 @@
+extends layout
+
+block content
+  h2 👨💼 Admin Panel
+  if error
+    .error= error
+  h3 📊 Statistics
+  p Total Books: #{totalBooks}
+  p Total Users: #{totalUsers}
+  
+  h3 👥 Users
+  table
+    thead
+      tr
+        th Name
+        th Email
+        th Role
+        th Actions
+    tbody
+      each user in users
+        tr
+          td= user.name
+          td= user.email
+          td= user.role
+          td
+            form(method="post" action="/users/delete/" + user._id style="display:inline")
+              button.btn.btn-danger(type="submit") Delete

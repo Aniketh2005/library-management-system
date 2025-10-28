@@ -1,0 +1,24 @@
+extends layout
+
+block content
+  h2 📋 Issued Books
+  if error
+    .error= error
+  table
+    thead
+      tr
+        th Title
+        th Author
+        th Issued To
+        th Issue Date
+        th Actions
+    tbody
+      each issuedBook in issuedBooks
+        tr
+          td= issuedBook.book ? issuedBook.book.title : 'N/A'
+          td= issuedBook.book ? issuedBook.book.author : 'N/A'
+          td= issuedBook.user ? issuedBook.user.name : 'N/A'
+          td= issuedBook.issueDate ? issuedBook.issueDate.toDateString() : 'N/A'
+          td
+            form(method="post" action="/issued/return/" + issuedBook._id)
+              button.btn(type="submit") Return

@@ -1,0 +1,13 @@
+extends layout
+
+block content
+  h2 ✏️ Edit Book
+  form(method="post" action="/books/edit/" + book._id)
+    .form-group
+      input.form-control(type="text" name="title" value=book.title required)
+    .form-group
+      input.form-control(type="text" name="author" value=book.author required)
+    .form-group
+      input.form-control(type="text" name="isbn" value=book.isbn required)
+    button.btn(type="submit") Update Book
+  a.btn(href="/books") Back to Books

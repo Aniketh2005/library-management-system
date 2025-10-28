@@ -1,0 +1,16 @@
+extends layout
+
+block content
+  h2 🔐 Login
+  if error
+    .error= error
+  if success
+    .success= success
+  form(method="post" action="/login")
+    .form-group
+      input.form-control(type="email" name="email" placeholder="Email" required)
+    .form-group
+      input.form-control(type="password" name="password" placeholder="Password" required)
+    button.btn(type="submit") Login
+  p
+    a(href="/register") Don't have an account? Register

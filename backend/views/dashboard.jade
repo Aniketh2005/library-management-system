@@ -1,0 +1,13 @@
+extends layout
+
+block content
+  h2 📊 Dashboard
+  if error
+    .error= error
+  .row
+    .col
+      h3 📚 Total Books: #{totalBooks}
+    .col
+      h3 ✅ Available: #{availableBooks}
+    .col
+      h3 📋 Issued: #{issuedBooks}

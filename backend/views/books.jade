@@ -1,0 +1,34 @@
+extends layout
+
+block content
+  h2 📖 Books
+  if user.role === 'admin'
+    a.btn(href="/books/add") ➕ Add Book
+  if error
+    .error= error
+  if success
+    .success= success
+  table
+    thead
+      tr
+        th Title
+        th Author
+        th ISBN
+        th Status
+        th Actions
+    tbody
+      each book in books
+        tr
+          td= book.title
+          td= book.author
+          td= book.isbn
+          td= book.available ? 'Available' : 'Issued'
+          td
+            if book.available
+              form(method="post" action="/books/issue" style="display:inline")
+                input(type="hidden" name="bookId" value=book._id)
+                button.btn(type="submit") Issue
+            if user.role === 'admin'
+              a.btn(href="/books/edit/" + book._id) Edit
+              form(method="post" action="/books/delete/" + book._id style="display:inline")
+                button.btn.btn-danger(type="submit") Delete
